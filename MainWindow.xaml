@@ -1,0 +1,77 @@
+﻿<Window x:Class="Lab1_bindings.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab1_bindings"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="600" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Задание 1: Демонстрация привязки данных -->
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Задание 1: Базовая привязка данных" 
+                   FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Ползунок:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <Slider Grid.Row="1" Grid.Column="1" Name="SliderFontSize" Minimum="8" Maximum="72" Value="28"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Текстовый блок:" VerticalAlignment="Center" Margin="0,10,10,10"/>
+        <TextBlock Grid.Row="2" Grid.Column="1" Name="MessageTextBlock" Text="Демонстрация привязки данных" 
+                   FontSize="{Binding ElementName=SliderFontSize, Path=Value}" 
+                   VerticalAlignment="Center" Margin="0,10,0,10"/>
+        
+        <TextBlock Grid.Row="3" Grid.ColumnSpan="2" Text="Задание 2: Сравнение поведения TextBox" 
+                   FontWeight="Bold" FontSize="16" Margin="0,20,0,10"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="TextBox 1 (без привязки):" VerticalAlignment="Center" Margin="0,0,10,5"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Name="t1" Text="Введите текст" Margin="0,0,0,5"/>
+
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="TextBox 2 (с привязкой):" VerticalAlignment="Center" Margin="0,0,10,5"/>
+        <TextBox Grid.Row="5" Grid.Column="1" Name="t2" Text="{Binding ElementName=t1, Path=Text, Mode=TwoWay}" Margin="0,0,0,5"/>
+
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="Slider 1:" VerticalAlignment="Center" Margin="0,10,10,5"/>
+        <Slider Grid.Row="6" Grid.Column="1" Name="slider1" Minimum="0" Maximum="100" Value="50" Margin="0,10,0,5"/>
+
+        <TextBlock Grid.Row="7" Grid.Column="0" Text="Slider 2 (с привязкой):" VerticalAlignment="Center" Margin="0,0,10,10"/>
+        <Slider Grid.Row="7" Grid.Column="1" Name="slider2" Value="{Binding ElementName=slider1, Path=Value, Mode=TwoWay}" Margin="0,0,0,10"/>
+
+        <!-- Задание 3: Полная синхронизация -->
+        <TextBlock Grid.Row="8" Grid.ColumnSpan="2" Text="Задание 3: Полная синхронизация размера шрифта" 
+                   FontWeight="Bold" FontSize="16" Margin="0,20,0,10"/>
+
+        <TextBlock Grid.Row="9" Grid.Column="0" Text="Размер шрифта:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+        <TextBox Grid.Row="9" Grid.Column="1" Name="FontSizeTextBox" 
+                 Text="{Binding ElementName=SliderFontSize, Path=Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="0,0,0,5"/>
+
+        <TextBlock Grid.Row="10" Grid.Column="0" Text="Демонстрационный текст:" VerticalAlignment="Center" Margin="0,10,10,0"/>
+        <Border Grid.Row="10" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Margin="0,10,0,0" Padding="10">
+            <TextBlock Text="Этот текст меняет размер шрифта синхронно со всеми элементами" 
+                       FontSize="{Binding ElementName=SliderFontSize, Path=Value}"
+                       TextWrapping="Wrap" HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Панель информации -->
+        <Border Grid.Row="11" Grid.ColumnSpan="2" Background="LightBlue" Margin="0,20,0,0" Padding="10">
+            <StackPanel>
+                <TextBlock Text="Информация о текущих значениях:" FontWeight="Bold"/>
+                <TextBlock Text="{Binding ElementName=SliderFontSize, Path=Value, StringFormat='Размер шрифта: {0:F1}'}"/>
+                <TextBlock Text="{Binding ElementName=slider1, Path=Value, StringFormat='Slider 1: {0:F1}'}"/>
+                <TextBlock Text="{Binding ElementName=slider2, Path=Value, StringFormat='Slider 2: {0:F1}'}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
